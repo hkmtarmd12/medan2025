@@ -1,0 +1,277 @@
+/* --- المتغيرات العامة والخطوط --- */
+:root {
+  --primary-color: #4A2E2B;
+  --secondary-color: #C8A97E;
+  --accent-color: #FF6F31;
+  --text-color: #333;
+  --bg-color: #FDFBF7;
+  --white-color: #FFFFFF;
+  --border-radius: 12px;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* --- الهيدر --- */
+.header {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 1.8rem;
+}
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* --- شريط الفئات --- */
+.categories-nav {
+  background-color: var(--white-color);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 70px; /* Adjust based on header height */
+  z-index: 999;
+  padding: 0.75rem 0;
+}
+.categories-nav .container {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch; /* For smooth scrolling on iOS */
+  scrollbar-width: none; /* For Firefox */
+}
+.categories-nav::-webkit-scrollbar {
+  display: none; /* For Chrome, Safari, and Opera */
+}
+.category-btn {
+  padding: 0.6rem 1.2rem;
+  margin: 0 0.5rem;
+  border-radius: 50px;
+  border: 1px solid #ddd;
+  background-color: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.category-btn.active, .category-btn:hover {
+  background-color: var(--accent-color);
+  color: var(--white-color);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* --- المحتوى الرئيسي والشبكة --- */
+main {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 2.5rem;
+  color: var(--primary-color);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* --- بطاقة المنتج --- */
+.card {
+  background-color: var(--white-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.card-body {
+  padding: 1.25rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-title {
+  font-size: 1.3rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+.card-description {
+  font-size: 0.95rem;
+  color: #666;
+  flex-grow: 1;
+  margin-bottom: 1rem;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+.price {
+  color: var(--accent-color);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.btn {
+  background-color: var(--accent-color);
+  color: var(--white-color);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn:hover {
+  background-color: #e85d2b;
+  transform: scale(1.05);
+}
+
+/* --- الفوتر --- */
+.footer {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
+/* --- النافذة المنبثقة (Modal) --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+  backdrop-filter: blur(5px);
+}
+.modal-content {
+  background-color: var(--white-color);
+  border-radius: var(--border-radius);
+  max-width: 550px;
+  width: 100%;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease-out;
+  position: relative;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+.modal-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+.modal-body {
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+.modal-title {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+.modal-description {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  left: 1rem; /* Changed to left for RTL */
+  font-size: 2rem;
+  line-height: 1;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.close-btn:hover {
+  background: rgba(0,0,0,0.8);
+  transform: rotate(90deg);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- استجابة التصميم --- */
+@media (max-width: 768px) {
+  .logo { font-size: 1.5rem; }
+  .section-title { font-size: 2rem; }
+  .header .container { flex-direction: column; gap: 0.5rem; }
+  .categories-nav { top: 98px; } /* Adjust based on new header height */
+}
